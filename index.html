@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سراب • المذاق المستقبلي للشرق الأوسط | SARAB Futuristic Luxury Arabic Menu</title>
+  
+  <!-- SEO & Luxury Branding Metadata -->
+  <meta name="description" content="سراب هو قائمة طعام رقمية مستقبلية تدمج سحر التراث العربي العريق بأحدث تقنيات الطهي الجزيئي واللمسات الذهبية الفاخرة">
+  <meta name="keywords" content="مطعم عربي فاخر، طعام جزيئي، قائمة طعام رقمية، ذهب 24 قيراط، دبي، أبوظبي">
+  
+  <!-- Premium External Libraries (CSS) -->
+  <!-- Swiper Slider CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  
+  <!-- Custom Luxury Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===================================================
+       PREMIUM ANIMATED LOADING SCREEN
+       =================================================== -->
+  <div id="preloader">
+    <div class="loader-container">
+      <!-- High-End Futuristic Arabic Motif Logo (SVG) -->
+      <svg class="loader-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 5L61.2 38.8L95 50L61.2 61.2L50 95L38.8 61.2L5 50L38.8 38.8L50 5Z" 
+              stroke="#C5A880" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="50" r="10" stroke="#C5A880" stroke-width="1.5" stroke-dasharray="3 3"/>
+      </svg>
+      <div class="loader-title">سَــــرَاب</div>
+      <div class="loader-subtitle">Future Arabic Culinary</div>
+      <div class="loader-bar-bg">
+        <div class="loader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ambient Glow & Dust Backgrounds -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="geometric-accent-line" style="top: 25vh;"></div>
+  <div class="geometric-accent-line" style="top: 75vh;"></div>
+
+  <!-- ===================================================
+       VUE APPLICATION WRAPPER
+       =================================================== -->
+  <div id="app" v-cloak>
+
+    <!-- ===================================================
+         CREATIVE NAV BAR
+         =================================================== -->
+    <header class="header-glass" :class="{ 'header-scrolled': isHeaderScrolled }">
+      
+      <!-- Brand Logo & Typography -->
+      <div class="brand-container">
+        <!-- Minimalist Luxury Star Motif (SVG) -->
+        <svg class="brand-logo-img" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 10L59.5 40.5L90 50L59.5 59.5L50 90L40.5 59.5L10 50L40.5 40.5L50 10Z" 
+                stroke="#C5A880" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-name">سَراب</span>
+          <span class="brand-sub">S A R A B</span>
+        </div>
+      </div>
+
+      <!-- Navigation Links for Scrolling -->
+      <nav class="nav-menu" :class="{ 'open': mobileMenuOpen }">
+        <a href="#hero" class="nav-link" :class="{ 'active': activeCategory === 'all' }" @click="mobileMenuOpen = false">البداية</a>
+        <a href="#featured" class="nav-link" @click="mobileMenuOpen = false">التواقيع الفريدة</a>
+        <a href="#menu" class="nav-link" @click="mobileMenuOpen = false">قائمة التذوق</a>
+        <a href="#experiences" class="nav-link" @click="mobileMenuOpen = false">الباقات الذهبية</a>
+        <a href="#footer" class="nav-link" @click="mobileMenuOpen = false">تواصل معنا</a>
+      </nav>
+
+      <!-- Action Toggles (Ambient sound, Cart, Language) -->
+      <div class="header-actions">
+        <!-- Language Switch Label -->
+        <button class="lang-switch" aria-label="Switch Language (UI placeholder only)">EN</button>
+        
+        <!-- Ambient Music Player (Luxury atmospheric experience) -->
+        <button class="btn-ambient-music" @click="toggleMusic" :class="{ 'playing': isMusicPlaying }" title="موسيقى الواحة الرقمية">
+          <!-- Speaker Off / On SVG Icon -->
+          <svg v-if="!isMusicPlaying" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px; animation: pulseGlow 1.5s infinite alternate;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+
+        <!-- Dynamic Cart Toggle -->
+        <button class="btn-cart-toggle" @click="toggleCart" title="عرض السلة الملكية">
+          <span class="cart-count-badge" v-if="cartCount > 0">{{ cartCount }}</span>
+          <!-- Minimal Cart Icon (SVG) -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px;">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-toggle" @click="toggleMobileMenu" aria-label="Toggle Mobile Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================================================
+         SLIDE-OUT LUXURY SHOPPING CART
+         =================================================== -->
+    <div class="cart-overlay" :class="{ 'show': cartOpen }" @click="toggleCart"></div>
+    <aside class="cart-panel" :class="{ 'open': cartOpen }">
+      <div class="cart-header">
+        <div class="cart-title-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:24px;height:24px;stroke:var(--accent-gold);">
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <h2 class="cart-header-title">مائدتكم الفاخرة</h2>
+        </div>
+        <button class="btn-close-cart" @click="toggleCart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Cart Content -->
+      <div class="cart-items-container">
+        <!-- Empty State -->
+        <div class="cart-empty-state" v-if="cart.length === 0">
+          <svg class="cart-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+          </svg>
+          <p style="font-family: var(--font-arabic-title); font-size: 1.2rem; font-weight: 500;">المائدة خالية الآن</p>
+          <p style="font-size: 0.85rem; max-width: 250px;">استكشف روائع المطبخ الجزيئي في الأسفل وأضف لمسة من الفن لمائدتكم الرقمية.</p>
+        </div>
+
+        <!-- Render Items in Cart -->
+        <div class="cart-item-card" v-for="item in cart" :key="item.id">
+          <img :src="item.image" :alt="item.name" class="cart-item-img">
+          <div class="cart-item-details">
+            <h4 class="cart-item-title">{{ item.name }}</h4>
+            <div class="cart-item-price">{{ item.price }} AED</div>
+          </div>
+          <!-- Quantity Controls -->
+          <div class="cart-item-controls">
+            <button class="btn-qty" @click="updateQuantity(item, 1)">+</button>
+            <span style="font-family: var(--font-english); font-weight: 700; min-width: 15px; text-align: center;">{{ item.quantity }}</span>
+            <button class="btn-qty" @click="updateQuantity(item, -1)">-</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout & Pricing Footer -->
+      <div class="cart-footer" v-if="cart.length > 0">
+        <div class="cart-total-row">
+          <span class="cart-total-label">القيمة التقديرية</span>
+          <span class="cart-total-val">{{ cartTotal }} AED</span>
+        </div>
+        <button class="btn-checkout" @click="checkout">تأكيد حجز المائدة الرقمي</button>
+        <p style="font-size: 0.75rem; text-align: center; color: var(--text-light); margin-top: 0.75rem; font-weight: 300;">
+          * سيتم إخطار طهاتنا لبدء التحضيرات المتطورة فور تأكيد الحجز.
+        </p>
+      </div>
+    </aside>
+
+    <!-- ===================================================
+         FUTURISTIC HERO SECTION
+         =================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-grid">
+        
+        <!-- Text Info (Right Column in RTL) -->
+        <div class="hero-text-content">
+          <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span class="badge-text">العصر الجديد لفنون الطهي</span>
+          </div>
+          <h1 class="hero-title">
+            تَـذوّق السَّـرمد..
+            <span>المذاق الجزيئي للشرق</span>
+          </h1>
+          <p class="hero-desc">
+            مرحباً بكم في «سَراب»، منصة العرض الرقمية للمذاق المستقبلي العربي. حيث يتحد سحر توابل الشرق العريقة مع الهندسة الجزيئية المبتكرة والنيتروجين السائل وقطع الذهب عيار 24 قيراط ليخلق بعداً حسياً جديداً يتجاوز حدود الزمن.
+          </p>
+          <div class="hero-ctas">
+            <a href="#menu" class="btn-primary">
+              <span>استكشف القائمة الجزيئية</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:18px;height:18px;">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+            </a>
+            <a href="#experiences" class="btn-secondary">الباقات الفاخرة</a>
+          </div>
+        </div>
+
+        <!-- Interactive Futuristic Geometry (Left Column in RTL) -->
+        <div class="hero-visual-container">
+          <div class="hero-visual-ring">
+            <div class="hero-visual-ring-inner"></div>
+          </div>
+          
+          <!-- Floating Ambient Spices / Details -->
+          <div class="floating-spice-1">✨</div>
+          <div class="floating-spice-2">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:40px;height:40px;">
+              <circle cx="50" cy="50" r="35" stroke="rgba(197, 168, 128, 0.25)" stroke-width="1.5" stroke-dasharray="10 5"/>
+            </svg>
+          </div>
+
+          <!-- Float plate with subtle parallax -->
+          <div class="hero-food-plate-wrap">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop" 
+                 alt="Oasis Oud-Smoked Venison Rib" class="hero-food-plate">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================
+         FEATURED MEALS SLIDER (SWIPER)
+         =================================================== -->
+    <section id="featured" class="featured-showcase-section">
+      <div class="section-header">
+        <span class="section-label">تواقيع الطهاة الحصرية</span>
+        <h2 class="section-title-main">الأيقونات الاستثنائية</h2>
+        <p class="section-subtitle">إبداعات طهوية فائقة الدقة تمثل روح الفلسفة المستقبلية لـ «سراب» حيث يتم تقديم كل وجبة كتحفة بصرية وعطرية ممتازة.</p>
+      </div>
+
+      <!-- Swiper Slider Container -->
+      <div class="swiper swiper-container-featured">
+        <div class="swiper-wrapper">
+          
+          <!-- Featured Slide Card Loop -->
+          <div class="swiper-slide" v-for="feat in featuredItems" :key="feat.id">
+            <div class="featured-slide-card">
+              
+              <!-- Food Image Left (or Right) Side with soft glow overlay -->
+              <div class="featured-img-side">
+                <img :src="feat.image" :alt="feat.name">
+                <div class="featured-img-overlay"></div>
+              </div>
+
+              <!-- Product details right side -->
+              <div class="featured-details-side">
+                <div class="featured-badge">إصدار أيقوني نادر</div>
+                <h3 class="featured-title">{{ feat.name }}</h3>
+                <p class="featured-desc">{{ feat.description }}</p>
+                
+                <!-- Food specs metadata grid -->
+                <div class="featured-specs-grid">
+                  <div class="featured-spec-item">
+                    <span class="spec-label">مدة الإعداد والطهي</span>
+                    <span class="spec-val">{{ feat.specs.prep }}</span>
+                  </div>
+                  <div class="featured-spec-item">
+                    <span class="spec-label">حرارة الطهي المثالية</span>
+                    <span class="spec-val">{{ feat.specs.temp }}</span>
+                  </div>
+                  <div class="featured-spec-item">
+                    <span class="spec-label">مؤشر الندرة المئوي</span>
+                    <span class="spec-val" style="color: var(--accent-gold);">{{ feat.specs.rarity }}</span>
+                  </div>
+                </div>
+
+                <!-- Price and UI Add Button -->
+                <div class="featured-actions-row">
+                  <div class="featured-price-tag">
+                    <span class="price-lbl">سعر التحفة الجزيئية</span>
+                    <span class="price-amt">{{ feat.price }} AED</span>
+                  </div>
+                  <button class="btn-primary" @click="addToCart(feat)" style="padding: 0.9rem 2rem;">
+                    <span>إضافة للمائدة الملكية</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div> <!-- End slide -->
+
+        </div>
+
+        <!-- Custom Swiper Navigation Controls -->
+        <div class="swiper-controls-wrap">
+          <button class="swiper-nav-btn swiper-btn-prev" aria-label="Previous Slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px;">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <div class="swiper-pagination-dots"></div>
+          <button class="swiper-nav-btn swiper-btn-next" aria-label="Next Slide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:20px;height:20px;">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================
+         INTERACTIVE MENU & SHOWCASE GRID
+         =================================================== -->
+    <section id="menu" class="interactive-menu-section">
+      <div class="section-header">
+        <span class="section-label">بوابة المذاق الجزيئي الرقمية</span>
+        <h2 class="section-title-main">قائمة الإبداع والتذوق</h2>
+        <p class="section-subtitle">ابحث عن نكهاتك المفضلة، تصفح الفئات بدقة متناهية، واستكشف ملامح الذهب والمكونات العضوية الخالية تماماً من الغلوتين.</p>
+      </div>
+
+      <!-- Advanced Search and Filters Hub -->
+      <div class="search-filter-hub">
+        <!-- Live Search Bar -->
+        <div class="search-box-row">
+          <svg class="search-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" 
+                 class="search-input" 
+                 placeholder="ابحث عن طبق، مكون نادٍ، أو مستخلص ذهبي..." 
+                 v-model="searchQuery"
+                 @input="animateMenuGrid">
+        </div>
+
+        <!-- Specialized Action Tags (Vegan, Gold-Infused, Chef's signature) -->
+        <div class="filter-tags-row">
+          <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-left: 0.5rem;">فلاتر التصنيف:</span>
+          <button v-for="tag in filterTags" 
+                  :key="tag.id" 
+                  class="filter-tag-btn" 
+                  :class="{ 'active': activeFilterTag === tag.id }"
+                  @click="setFilterTag(tag.id)">
+            <span>{{ tag.label }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Horizontal Categories Bar -->
+      <div class="menu-categories-wrapper">
+        <div class="menu-categories-bar">
+          <button v-for="cat in categories" 
+                  :key="cat.id" 
+                  class="category-nav-btn" 
+                  :class="{ 'active': activeCategory === cat.id }"
+                  @click="setCategory(cat.id)">
+            <!-- Custom Dynamic Icon for Category -->
+            <svg class="category-icon-svg" viewBox="0 0 24 24" v-if="cat.id === 'all'">
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="12" cy="5" r="2"></circle>
+              <circle cx="12" cy="19" r="2"></circle>
+            </svg>
+            <svg class="category-icon-svg" viewBox="0 0 24 24" v-if="cat.id === 'starters'">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <svg class="category-icon-svg" viewBox="0 0 24 24" v-if="cat.id === 'mains'">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            <svg class="category-icon-svg" viewBox="0 0 24 24" v-if="cat.id === 'drinks'">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/>
+            </svg>
+            <svg class="category-icon-svg" viewBox="0 0 24 24" v-if="cat.id === 'desserts'">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 8v4l3 3"></path>
+            </svg>
+            <span class="category-label">{{ cat.label }}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===================================================
+           THE MENU GRID (EXACTLY 2 COLUMNS ON DESKTOP)
+           =================================================== -->
+      <div class="menu-grid-container">
+        
+        <!-- Individual Food Card Loop (Non-Traditional Card Layout) -->
+        <article class="food-card" 
+                 v-for="item in filteredMenuItems" 
+                 :key="item.id">
+          
+          <!-- Food Image Side with Cinematic presentation -->
+          <div class="food-card-img-wrap" @click="openFoodModal(item)" style="cursor: pointer;">
+            <img :src="item.image" :alt="item.name" class="food-card-img">
+            <div class="food-card-img-overlay"></div>
+            <!-- Floating Category Badge -->
+            <span class="food-card-tag" v-if="item.tags.includes('signature')">توقيع الشيف</span>
+            <span class="food-card-tag" v-else-if="item.tags.includes('gold')">ذهبي ✨</span>
+          </div>
+
+          <!-- Food Details Side -->
+          <div class="food-card-details">
+            <div class="food-card-header">
+              <!-- Ratings -->
+              <div class="spec-preview-item" style="margin-bottom: 0.3rem;">
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width:14px;height:14px;fill:var(--accent-gold)">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+                <span style="font-family: var(--font-english); font-weight: 700; font-size: 0.8rem;">{{ item.rating }}</span>
+              </div>
+              <h3 class="food-card-title" @click="openFoodModal(item)" style="cursor: pointer;">{{ item.name }}</h3>
+              <p class="food-card-desc">{{ item.description }}</p>
+            </div>
+
+            <!-- Custom metrics mapping preview -->
+            <div class="food-card-specs-preview">
+              <div class="spec-preview-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>{{ item.specs.prep }}</span>
+              </div>
+              <div class="spec-preview-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                <span>{{ item.specs.energy }}</span>
+              </div>
+            </div>
+
+            <!-- Footer: Price and Add Button -->
+            <div class="food-card-footer">
+              <span class="food-card-price">{{ item.price }}</span>
+              <!-- Modern Add To Cart UI Button -->
+              <button class="btn-add-to-cart-ui" @click="addToCart(item)" title="إضافة إلى مائدتك">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+        </article>
+
+        <!-- Dynamic Empty Search/Filter State -->
+        <div class="no-results-state" v-if="filteredMenuItems.length === 0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+          <p style="font-family: var(--font-arabic-title); font-size: 1.3rem; font-weight: 600;">لم نجد أثراً لهذا السراب</p>
+          <p style="font-size: 0.9rem; max-width: 320px;">جرب تغيير كلمة البحث أو تصفية فئة أخرى لتظهر لك روائعنا الجزيئية الكامنة.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================
+         CURATED OFFERS & EXPERIENCE JOURNEYS
+         =================================================== -->
+    <section id="experiences" class="combo-offers-section">
+      <div class="section-header">
+        <span class="section-label">تجربة سراب الجماعية الفائقة</span>
+        <h2 class="section-title-main">باقات وباقات تذوق متكاملة</h2>
+        <p class="section-subtitle">رحلات حسية متكاملة مصممة بعناية لترافق حواسك طوال السهرة، بأسعار خاصة لتجارب التذوق الفريدة برفقة شركائك.</p>
+      </div>
+
+      <div class="combo-offers-grid">
+        
+        <!-- Combo Card Layout -->
+        <div class="combo-card" v-for="combo in comboOffers" :key="combo.id">
+          <div class="combo-card-accent"></div>
+          
+          <div class="combo-top">
+            <span class="combo-eyebrow">{{ combo.eyebrow }}</span>
+            <h3 class="combo-title">{{ combo.title }}</h3>
+            <p class="combo-desc">{{ combo.description }}</p>
+          </div>
+
+          <!-- Courses list inside combo -->
+          <div class="combo-items-list">
+            <div class="combo-item-line" v-for="(course, index) in combo.items" :key="index">
+              <!-- Golden Luxury Sparkle (SVG) -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>{{ course }}</span>
+            </div>
+          </div>
+
+          <!-- Price & Purchase action button -->
+          <div class="combo-bottom">
+            <div class="combo-price-wrap">
+              <span class="combo-price-old">{{ combo.priceOld }} AED</span>
+              <span class="combo-price-new">{{ combo.priceNew }}</span>
+            </div>
+            <button class="btn-primary" @click="addToCart(combo)" style="padding: 1rem 2.2rem;">
+              <span>احجز التجربة</span>
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================
+         INTERACTIVE DEEP-INFO FOOD MODAL
+         =================================================== -->
+    <div class="food-modal-backdrop" :class="{ 'show': modalOpen }" @click="closeFoodModal">
+      <!-- Stop event propagation inside card so clicking it doesn't close it -->
+      <div class="food-modal-card" v-if="selectedFood" @click.stop>
+        
+        <!-- Close Button inside Modal -->
+        <button class="btn-close-modal" @click="closeFoodModal" title="إغلاق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <!-- Modal Visual Side (Image) -->
+        <div class="modal-visual-side">
+          <img :src="selectedFood.image" :alt="selectedFood.name" class="modal-food-img">
+          <div class="modal-visual-overlay"></div>
+        </div>
+
+        <!-- Modal Information Side -->
+        <div class="modal-info-side">
+          <span class="modal-category-label" v-if="selectedFood.category === 'starters'">مقبلات سحابية جزيئية</span>
+          <span class="modal-category-label" v-else-if="selectedFood.category === 'mains'">أطباق شرقية أيقونية</span>
+          <span class="modal-category-label" v-else-if="selectedFood.category === 'drinks'">أكسير الشرق المبتكر</span>
+          <span class="modal-category-label" v-else-if="selectedFood.category === 'desserts'">تحف الختام السحرية</span>
+
+          <h2 class="modal-food-title">{{ selectedFood.name }}</h2>
+          <p style="font-family: var(--font-english); font-size: 0.9rem; letter-spacing: 2px; color: var(--accent-gold); text-transform: uppercase; margin-top:-0.5rem; font-weight:600;">
+            {{ selectedFood.nameEn }}
+          </p>
+          <p class="modal-food-desc">{{ selectedFood.description }}</p>
+
+          <!-- List of Exquisite Ingredients -->
+          <div class="modal-ingredients-wrap" v-if="selectedFood.ingredients">
+            <h3 class="ingredients-title">الرحلة الجغرافية للمكونات</h3>
+            <div class="ingredients-tags-list">
+              <span class="ingredient-tag" v-for="(ing, idx) in selectedFood.ingredients" :key="idx">
+                {{ ing }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Detailed Specifications Table -->
+          <div class="modal-specs-table">
+            <div class="modal-spec-row">
+              <span class="modal-spec-lbl">زمن الإعداد الفني</span>
+              <span class="modal-spec-val">{{ selectedFood.specs.prep }}</span>
+            </div>
+            <div class="modal-spec-row">
+              <span class="modal-spec-lbl">حرارة التقديم الجزيئي</span>
+              <span class="modal-spec-val">{{ selectedFood.specs.temp }}</span>
+            </div>
+            <div class="modal-spec-row">
+              <span class="modal-spec-lbl">مؤشر ندرة المحاصيل</span>
+              <span class="modal-spec-val" style="color:var(--accent-gold)">{{ selectedFood.specs.rarity }}</span>
+            </div>
+            <div class="modal-spec-row">
+              <span class="modal-spec-lbl">القيمة الحرارية العضوية</span>
+              <span class="modal-spec-val">{{ selectedFood.specs.energy }}</span>
+            </div>
+          </div>
+
+          <!-- Bottom Action Price & Add -->
+          <div class="modal-action-row">
+            <div class="modal-price-wrap">
+              <span class="modal-spec-lbl">سعر الوجبة الفاخرة</span>
+              <span class="modal-price-val">{{ selectedFood.price }}</span>
+            </div>
+            <button class="btn-modal-add" @click="addToCart(selectedFood)">
+              <span>إضافة للمأدبة الرقمية</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===================================================
+         ANIMATED FOOTER
+         =================================================== -->
+    <footer id="footer" class="animated-footer">
+      <div class="footer-architectural-curve"></div>
+      
+      <div class="footer-grid">
+        
+        <!-- Brand Signature Columns -->
+        <div class="footer-brand-side">
+          <div class="brand-container">
+            <svg class="brand-logo-img" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M50 10L59.5 40.5L90 50L59.5 59.5L50 90L40.5 59.5L10 50L40.5 40.5L50 10Z" 
+                    stroke="#C5A880" stroke-width="3" stroke-linejoin="round"/>
+            </svg>
+            <div class="brand-text">
+              <span class="brand-name" style="font-size:1.6rem">سَراب</span>
+              <span class="brand-sub">S A R A B</span>
+            </div>
+          </div>
+          <p class="footer-brand-desc">
+            أول تجربة تقديم طهوية تدمج بين التكنولوجيا الرقمية فائقة الحداثة وتقاليد الشرق الأوسط العريقة لنخلق عالماً ذوقياً لا ينسى.
+          </p>
+          <!-- Socials inside footer -->
+          <div class="footer-socials">
+            <a href="#" class="social-circle" aria-label="X / Twitter Account">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-circle" aria-label="Instagram Page">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+              </svg>
+            </a>
+            <a href="#" class="social-circle" aria-label="YouTube Channel">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.507 9.388.507 9.388.507s7.517 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Sitemap Quick Links -->
+        <div class="footer-links-side">
+          <h4 class="footer-section-title">رحلات التذوق</h4>
+          <ul class="footer-links-list">
+            <li><a href="#hero">البداية الأولى</a></li>
+            <li><a href="#featured">التواقيع النادرة</a></li>
+            <li><a href="#menu">بوابة التذوق الجزيئي</a></li>
+            <li><a href="#experiences">الباقات والرحلات المشتركة</a></li>
+          </ul>
+        </div>
+
+        <!-- Futuristic Coordinates Info -->
+        <div class="footer-info-side">
+          <h4 class="footer-section-title">العنوان والاتصال الفني</h4>
+          
+          <div class="footer-info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <div class="footer-info-txt-wrap">
+              <span class="footer-info-label">الإحداثيات الجغرافية لموقعنا</span>
+              <span style="font-weight: 500;">برج العرب، الطابق الرقمي الـ 55، دبي، الإمارات العربية المتحدة</span>
+            </div>
+          </div>
+
+          <div class="footer-info-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <div class="footer-info-txt-wrap">
+              <span class="footer-info-label">الاتصال الهاتفي الصوتي الرقمي</span>
+              <span style="font-family: var(--font-english); font-weight: 600;">+971 4 800 SARAB</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Details -->
+      <div class="footer-bottom">
+        <p class="copyright-text">
+          جميع الحقوق محفوظة © ٢٠٢٦ سَراب الشرق الأوسط. مطور ومصمم لأرقى تجارب العرض الرقمية.
+        </p>
+        <div class="developer-signature">
+          Coded by <span>SARAB BRAND TEAM</span>
+        </div>
+      </div>
+    </footer>
+
+  </div> <!-- End App Wrapper -->
+
+  <!-- ===================================================
+       PREMIUM SCRIPT INCLUSIONS (CDN)
+       =================================================== -->
+  <!-- Vue 3 Framework -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <!-- GreenSock (GSAP) Animation Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <!-- GSAP ScrollTrigger Plugin -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <!-- Swiper Slider JS Core -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  
+  <!-- Custom Logic Script -->
+  <script src="app.js"></script>
+
+</body>
+</html>
